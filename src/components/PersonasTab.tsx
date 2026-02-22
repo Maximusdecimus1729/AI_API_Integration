@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createMessage, callClaudeAPI } from "../utils/api";
+import { createMessage, callGeminiAPI } from "../utils/api";
 
 const personas = [
   {
@@ -47,7 +47,7 @@ export default function PersonasTab() {
     setInput("");
     setIsLoading(true);
     try {
-      const reply = await callClaudeAPI(newMsgs, activePersona.prompt);
+      const reply = await callGeminiAPI(newMsgs, activePersona.prompt);
       setMessages((prev) => [...prev, createMessage("assistant", reply)]);
     } catch {
       setMessages((prev) => [...prev, createMessage("assistant", "[Error calling API]")]);

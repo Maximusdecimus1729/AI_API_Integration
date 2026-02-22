@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { createMessage, callClaudeAPI } from "../utils/api";
+import { createMessage, callGeminiAPI } from "../utils/api";
 
 export default function ChatTab() {
   const [messages, setMessages] = useState<
@@ -25,7 +25,7 @@ export default function ChatTab() {
     setError(null);
 
     try {
-      const reply = await callClaudeAPI(
+      const reply = await callGeminiAPI(
         newMessages,
         "You are a helpful assistant teaching web development and AI integration."
       );
